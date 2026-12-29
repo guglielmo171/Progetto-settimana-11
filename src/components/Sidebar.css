@@ -21,7 +21,7 @@
   text-decoration: none;
 }
 
-[data-bs-theme="light"] .sb-logo {
+[data-bs-theme='light'] .sb-logo {
   color: #000;
 }
 
@@ -34,7 +34,9 @@
   font-weight: 600;
   padding: 10px 12px;
   border-radius: 8px;
-  transition: background 0.15s, color 0.15s;
+  transition:
+    background 0.15s,
+    color 0.15s;
 }
 
 .sb-link:hover {
@@ -111,40 +113,40 @@
   padding-bottom: 0;
 }
 
-[data-bs-theme="light"] .sb-offcanvas .btn-close {
+[data-bs-theme='light'] .sb-offcanvas .btn-close {
   filter: none;
 }
 
-[data-bs-theme="light"] .sb-link {
+[data-bs-theme='light'] .sb-link {
   color: #3a4250;
 }
 
-[data-bs-theme="light"] .sb-link:hover {
+[data-bs-theme='light'] .sb-link:hover {
   color: #000;
   background: rgba(0, 0, 0, 0.06);
 }
 
-[data-bs-theme="light"] .sb-search .form-control {
+[data-bs-theme='light'] .sb-search .form-control {
   background: rgba(0, 0, 0, 0.06);
   color: #111;
 }
 
-[data-bs-theme="light"] .sb-search .form-control::placeholder {
+[data-bs-theme='light'] .sb-search .form-control::placeholder {
   color: #5b6676;
 }
 
-[data-bs-theme="light"] .sb-search .form-control:focus {
+[data-bs-theme='light'] .sb-search .form-control:focus {
   background: rgba(0, 0, 0, 0.1);
   border-color: #111;
   color: #111;
 }
 
-[data-bs-theme="light"] .sb-search .btn {
+[data-bs-theme='light'] .sb-search .btn {
   background: rgba(0, 0, 0, 0.08);
   color: #111;
 }
 
-[data-bs-theme="light"] .sb-search .btn:hover {
+[data-bs-theme='light'] .sb-search .btn:hover {
   background: #111;
   color: #fff;
 }

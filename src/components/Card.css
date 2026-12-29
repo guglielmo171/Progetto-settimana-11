@@ -6,7 +6,9 @@
   margin-bottom: 24px;
   padding: 12px;
   border-radius: 10px !important;
-  transition: background 0.25s, transform 0.25s;
+  transition:
+    background 0.25s,
+    transform 0.25s;
 }
 
 .song-card:hover {
@@ -45,6 +47,14 @@
   overflow: hidden;
 }
 
+.cover-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
 .cover-wrap img {
   display: block;
   transition: transform 0.3s;
@@ -72,7 +82,10 @@
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
   opacity: 0;
   transform: translateY(12px);
-  transition: opacity 0.25s, transform 0.25s, background 0.15s;
+  transition:
+    opacity 0.25s,
+    transform 0.25s,
+    background 0.15s;
 }
 
 .song-card:hover .play-overlay,

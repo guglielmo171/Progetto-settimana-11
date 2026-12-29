@@ -1,8 +1,33 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "oxc"],
+  "plugins": ["typescript", "unicorn", "oxc", "react", "jsx-a11y", "import", "promise"],
+  "options": {
+    // Regole che usano i tipi di TypeScript (richiedono oxlint-tsgolint)
+    "typeAware": true
+  },
+  "env": {
+    "browser": true
+  },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn",
+    "perf": "warn"
+  },
   "rules": {
     "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+    "react/exhaustive-deps": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }],
+    "typescript/no-explicit-any": "error",
+
+    // Con "jsx": "react-jsx" non serve importare React in ogni file
+    "react/react-in-jsx-scope": "off",
+    // Suggerisce di mutare l'oggetto, ma i dati di RTK Query non vanno mutati
+    "oxc/no-map-spread": "off",
+    // Gli import dei CSS non assegnano nulla per natura
+    "import/no-unassigned-import": ["warn", { "allow": ["**/*.css"] }],
+    // Le anteprime musicali di Deezer non hanno sottotitoli
+    "jsx-a11y/media-has-caption": "off",
+    // role="status" è il modo corretto di annunciare un caricamento
+    "jsx-a11y/prefer-tag-over-role": "off"
   }
 }

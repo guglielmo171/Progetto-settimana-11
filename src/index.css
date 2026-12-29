@@ -1,5 +1,5 @@
 :root,
-[data-bs-theme="dark"] {
+[data-bs-theme='dark'] {
   --sp-bg-start: #2a4468;
   --sp-bg-mid: #121a28;
   --sp-bg-end: #0b111b;
@@ -15,7 +15,7 @@
   --player-h: 90px;
 }
 
-[data-bs-theme="light"] {
+[data-bs-theme='light'] {
   --sp-bg-start: #cfe0f7;
   --sp-bg-mid: #e4ecf8;
   --sp-bg-end: #f5f7fb;
@@ -31,10 +31,15 @@
 body {
   margin: 0;
   color: var(--sp-text);
-  background: linear-gradient(180deg, var(--sp-bg-start) 0%, var(--sp-bg-mid) 45%, var(--sp-bg-end) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--sp-bg-start) 0%,
+    var(--sp-bg-mid) 45%,
+    var(--sp-bg-end) 100%
+  );
   background-attachment: fixed;
   min-height: 100vh;
-  font-family: system-ui, "Segoe UI", sans-serif;
+  font-family: system-ui, 'Segoe UI', sans-serif;
 }
 
 a {

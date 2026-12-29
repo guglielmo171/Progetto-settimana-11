@@ -1,22 +1,23 @@
-import { Button, Container, ListGroup, Spinner } from "react-bootstrap"
-import { Link, useParams } from "react-router"
-import { useDispatch, useSelector } from "react-redux"
-import { FaHeart, FaPause, FaPlay, FaRegHeart } from "react-icons/fa"
-import { useGetAlbumDetailQuery } from "../redux/songapi"
-import { playQueue, togglePlay } from "../redux/playerSlice"
-import { togglePreferiti } from "../redux/likedSlice"
+import { Button, Container, ListGroup, Spinner } from 'react-bootstrap'
+import { Link, useParams } from 'react-router'
+import { useDispatch, useSelector } from 'react-redux'
+import type { RootState } from '../redux/store'
+import { FaHeart, FaPause, FaPlay, FaRegHeart } from 'react-icons/fa'
+import { useGetAlbumDetailQuery } from '../redux/songapi'
+import { playQueue, togglePlay } from '../redux/playerSlice'
+import { togglePreferiti } from '../redux/likedSlice'
 
 const formatDuration = (seconds = 0) => {
   const m = Math.floor(seconds / 60)
   const s = Math.floor(seconds % 60)
-  return `${m}:${String(s).padStart(2, "0")}`
+  return `${m}:${String(s).padStart(2, '0')}`
 }
 
 function Album() {
-  const { id } = useParams()
+  const { id = '' } = useParams()
   const dispatch = useDispatch()
-  const { queue, index, isPlaying } = useSelector((s) => s.player)
-  const liked = useSelector((s) => s.liked)
+  const { queue, index, isPlaying } = useSelector((s: RootState) => s.player)
+  const liked = useSelector((s: RootState) => s.liked)
   const { currentData: album, isFetching, error } = useGetAlbumDetailQuery(id, { skip: !id })
 
   if (isFetching) {
@@ -29,13 +30,13 @@ function Album() {
     )
   }
 
-  if (error || !album || album.error) {
+  if (error || !album || 'error' in album) {
     return (
       <Container className="py-5 text-center">
         <h2 className="page-title">Album non trovato</h2>
-        <Button as={Link} to="/" variant="primary" className="rounded-pill px-4 mt-2">
+        <Link to="/" className="btn btn-primary rounded-pill px-4 mt-2">
           Torna alla home
-        </Button>
+        </Link>
       </Container>
     )
   }
@@ -57,7 +58,7 @@ function Album() {
   const year = album.release_date?.slice(0, 4)
   const currentSongId = queue[index]?.id
 
-  const handleTrackPlay = (trackIndex) => {
+  const handleTrackPlay = (trackIndex: number) => {
     if (currentSongId === tracks[trackIndex].id) {
       dispatch(togglePlay())
     } else {
@@ -71,7 +72,7 @@ function Album() {
         <img
           src={album.cover_medium || album.cover}
           alt={album.title}
-          style={{ width: "220px", height: "220px", objectFit: "cover", borderRadius: "10px" }}
+          style={{ width: '220px', height: '220px', objectFit: 'cover', borderRadius: '10px' }}
         />
         <div className="text-center text-md-start">
           <small className="text-uppercase fw-semibold text-secondary">Album</small>
@@ -85,11 +86,12 @@ function Album() {
                 >
                   {album.artist.name}
                 </Link>
-                {" · "}
+                {' · '}
               </>
             )}
             {year && <>{year} · </>}
-            {tracks.length} {tracks.length === 1 ? "brano" : "brani"} · {formatDuration(totalDuration)}
+            {tracks.length} {tracks.length === 1 ? 'brano' : 'brani'} ·{' '}
+            {formatDuration(totalDuration)}
           </p>
           {tracks.length > 0 && (
             <Button
@@ -117,18 +119,29 @@ function Album() {
                 key={track.id}
                 className="d-flex align-items-center justify-content-between gap-3 bg-transparent text-reset border-secondary-subtle px-2 py-2"
               >
-                <div className="d-flex align-items-center gap-3 flex-grow-1" style={{ minWidth: 0 }}>
+                <div
+                  className="d-flex align-items-center gap-3 flex-grow-1"
+                  style={{ minWidth: 0 }}
+                >
                   <Button
                     variant="link"
                     className="p-0 text-reset"
-                    style={{ width: "28px" }}
-                    aria-label={isTrackPlaying ? `Pausa ${track.title}` : `Riproduci ${track.title}`}
+                    style={{ width: '28px' }}
+                    aria-label={
+                      isTrackPlaying ? `Pausa ${track.title}` : `Riproduci ${track.title}`
+                    }
                     onClick={() => handleTrackPlay(i)}
                   >
-                    {isTrackPlaying ? <FaPause /> : isCurrent ? <FaPlay /> : <span className="text-secondary">{i + 1}</span>}
+                    {isTrackPlaying ? (
+                      <FaPause />
+                    ) : isCurrent ? (
+                      <FaPlay />
+                    ) : (
+                      <span className="text-secondary">{i + 1}</span>
+                    )}
                   </Button>
                   <div className="text-truncate">
-                    <div className={`fw-semibold text-truncate${isCurrent ? " text-success" : ""}`}>
+                    <div className={`fw-semibold text-truncate${isCurrent ? ' text-success' : ''}`}>
                       {track.title}
                     </div>
                     <small className="text-secondary">{track.artist?.name}</small>
@@ -138,8 +151,8 @@ function Album() {
                   <small className="text-secondary">{formatDuration(track.duration)}</small>
                   <button
                     type="button"
-                    className={`heart-btn${isLiked ? " is-liked" : ""}`}
-                    aria-label={isLiked ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti"}
+                    className={`heart-btn${isLiked ? ' is-liked' : ''}`}
+                    aria-label={isLiked ? 'Rimuovi dai preferiti' : 'Aggiungi ai preferiti'}
                     onClick={() => dispatch(togglePreferiti(track))}
                   >
                     {isLiked ? <FaHeart className="heart" /> : <FaRegHeart className="heart" />}

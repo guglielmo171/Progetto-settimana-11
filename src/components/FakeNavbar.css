@@ -22,7 +22,7 @@
   justify-content: center;
 }
 
-.tb-links a {
+.tb-links span {
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -31,7 +31,7 @@
   text-transform: uppercase;
 }
 
-.tb-links a:hover {
+.tb-links span:hover {
   color: var(--sp-text);
 }
 

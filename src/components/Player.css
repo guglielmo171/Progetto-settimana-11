@@ -71,7 +71,9 @@
   border: 0;
   line-height: 1;
   font-size: 1rem;
-  transition: color 0.15s, transform 0.15s;
+  transition:
+    color 0.15s,
+    transform 0.15s;
 }
 
 .pl-buttons .btn:hover {
@@ -187,15 +189,15 @@
   opacity: 0.5;
 }
 
-[data-bs-theme="light"] .pl-range::-webkit-slider-runnable-track {
+[data-bs-theme='light'] .pl-range::-webkit-slider-runnable-track {
   background: linear-gradient(to right, #111 var(--fill), rgba(0, 0, 0, 0.2) var(--fill));
 }
 
-[data-bs-theme="light"] .pl-range::-moz-range-track {
+[data-bs-theme='light'] .pl-range::-moz-range-track {
   background: rgba(0, 0, 0, 0.2);
 }
 
-[data-bs-theme="light"] .pl-range::-moz-range-progress {
+[data-bs-theme='light'] .pl-range::-moz-range-progress {
   background: #111;
 }
 

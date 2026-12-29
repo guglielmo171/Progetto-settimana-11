@@ -4,7 +4,7 @@ Applicazione web ispirata a Spotify realizzata con **React**, **Redux Toolkit** 
 
 ## Funzionalità implementate
 
-- **Home**: sezioni musicali per genere (*Pop*, *Rock*, *Hip Hop*) caricate tramite RTK Query e riga *Ascoltati di recente*.
+- **Home**: sezioni musicali per genere (_Pop_, _Rock_, _Hip Hop_) caricate tramite RTK Query e riga _Ascoltati di recente_.
 - **Ricerca**: barra di ricerca nella sidebar e nella barra mobile con navigazione su `/search?q=...`, griglia dei risultati e ordinamento (rilevanza, titolo A-Z, durata).
 - **Pagina Artista**: dettaglio artista e lista dei brani più popolari su `/artista/:nome`.
 - **Pagina Album**: dettaglio album su `/album/:id` con copertina, artista, anno, durata, «Riproduci album» e lista brani con preferiti.
@@ -15,7 +15,7 @@ Applicazione web ispirata a Spotify realizzata con **React**, **Redux Toolkit** 
 
 ## Stack tecnologico
 
-- **React** + **Vite**
+- **React** + **TypeScript** + **Vite**
 - **Redux Toolkit** & **RTK Query**
 - **React Router**
 - **React Bootstrap** & **Bootstrap 5**
@@ -24,45 +24,47 @@ Applicazione web ispirata a Spotify realizzata con **React**, **Redux Toolkit** 
 
 ## Rotte principali
 
-| Rotta | Pagina | Stato |
-| --- | --- | --- |
-| `/` | `Home` | Attiva |
-| `/search?q=...` | `SearchResults` | Attiva |
-| `/preferiti` | `Favorites` | Attiva |
-| `/artista/:nome` | `Artist` | Attiva |
-| `/album/:id` | `Album` | Attiva |
-| `*` | `NotFound` | Attiva |
+| Rotta            | Pagina          | Stato  |
+| ---------------- | --------------- | ------ |
+| `/`              | `Home`          | Attiva |
+| `/search?q=...`  | `SearchResults` | Attiva |
+| `/preferiti`     | `Favorites`     | Attiva |
+| `/artista/:nome` | `Artist`        | Attiva |
+| `/album/:id`     | `Album`         | Attiva |
+| `*`              | `NotFound`      | Attiva |
 
 ## Struttura del progetto
 
 ```text
 src/
 ├── components/
-│   ├── Card.jsx
-│   ├── FakeNavbar.jsx
-│   ├── Layout.jsx
-│   ├── Player.jsx
-│   ├── RowCard.jsx
-│   ├── Sidebar.jsx
-│   └── SongSection.jsx
+│   ├── Card.tsx
+│   ├── FakeNavbar.tsx
+│   ├── Layout.tsx
+│   ├── Player.tsx
+│   ├── RowCard.tsx
+│   ├── Sidebar.tsx
+│   └── SongSection.tsx
 ├── pages/
-│   ├── Album.jsx
-│   ├── Artist.jsx
-│   ├── Favorites.jsx
-│   ├── Home.jsx
-│   ├── NotFound.jsx
-│   ├── SearchNotFound.jsx
-│   └── SearchResults.jsx
+│   ├── Album.tsx
+│   ├── Artist.tsx
+│   ├── Favorites.tsx
+│   ├── Home.tsx
+│   ├── NotFound.tsx
+│   ├── SearchNotFound.tsx
+│   └── SearchResults.tsx
 ├── redux/
-│   ├── darkModeSlice.js
-│   ├── likedSlice.js
-│   ├── playerSlice.js
-│   ├── recentSlice.js
-│   ├── songapi.js
-│   └── store.js
-├── App.jsx
+│   ├── darkModeSlice.ts
+│   ├── likedSlice.ts
+│   ├── playerSlice.ts
+│   ├── recentSlice.ts
+│   ├── songapi.ts
+│   └── store.ts
+├── types/
+│   └── deezer.ts
+├── App.tsx
 ├── index.css
-└── main.jsx
+└── main.tsx
 ```
 
 ## Avvio in locale
@@ -74,7 +76,10 @@ npm install
 # Avvia il server di sviluppo
 npm run dev
 
-# Build di produzione
+# Controllo dei tipi
+npm run typecheck
+
+# Build di produzione con controllo dei tipi
 npm run build
 
 # Controllo lint

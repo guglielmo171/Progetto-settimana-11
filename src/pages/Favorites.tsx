@@ -1,21 +1,23 @@
-import { Button, Col } from "react-bootstrap"
-import { useDispatch, useSelector } from "react-redux"
-import { Link } from "react-router"
-import Card from "../components/Card"
-import RowCard from "../components/RowCard"
-import { playQueue } from "../redux/playerSlice"
-import { clearPreferiti } from "../redux/likedSlice"
+import { Button, Col } from 'react-bootstrap'
+import { useDispatch, useSelector } from 'react-redux'
+import type { RootState } from '../redux/store'
+import { Link } from 'react-router'
+import Card from '../components/Card'
+import RowCard from '../components/RowCard'
+import { playQueue } from '../redux/playerSlice'
+import { clearPreferiti } from '../redux/likedSlice'
+import type { Song } from '../types/deezer'
 
-const formatTotalDuration = (songs) => {
+const formatTotalDuration = (songs: Song[]) => {
   const totalSec = songs.reduce((acc, s) => acc + (s.duration || 0), 0)
   const min = Math.floor(totalSec / 60)
   const sec = totalSec % 60
-  return `${min}:${String(sec).padStart(2, "0")}`
+  return `${min}:${String(sec).padStart(2, '0')}`
 }
 
 function Favorites() {
   const dispatch = useDispatch()
-  const preferiti = useSelector((state) => state.liked)
+  const preferiti = useSelector((state: RootState) => state.liked)
 
   return (
     <RowCard>
@@ -24,7 +26,8 @@ function Favorites() {
           <h2 className="page-title mb-1">I tuoi preferiti</h2>
           {preferiti.length > 0 && (
             <small className="text-secondary">
-              {preferiti.length} {preferiti.length === 1 ? "brano" : "brani"} · Durata totale {formatTotalDuration(preferiti)}
+              {preferiti.length} {preferiti.length === 1 ? 'brano' : 'brani'} · Durata totale{' '}
+              {formatTotalDuration(preferiti)}
             </small>
           )}
         </div>
@@ -37,11 +40,7 @@ function Favorites() {
             >
               Riproduci tutti
             </Button>
-            <Button
-              variant="outline-danger"
-              size="sm"
-              onClick={() => dispatch(clearPreferiti())}
-            >
+            <Button variant="outline-danger" size="sm" onClick={() => dispatch(clearPreferiti())}>
               Svuota
             </Button>
           </div>
@@ -55,9 +54,8 @@ function Favorites() {
         preferiti.map((obj, i) => (
           <Col key={obj.id} sm={12} md={4} lg={3}>
             <Card
-              image={obj.album.cover}
-              artistName={obj.artist.name}
-              artistId={obj.artist.id}
+              image={obj.album?.cover}
+              artistName={obj.artist?.name}
               songId={obj.id}
               song={obj}
               title={obj.title}

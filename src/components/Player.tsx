@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from "react"
-import { Button, Form } from "react-bootstrap"
-import { useDispatch, useSelector } from "react-redux"
+import { useEffect, useRef, useState } from 'react'
+import type { ChangeEvent, CSSProperties } from 'react'
+import { Button, Form } from 'react-bootstrap'
+import { useDispatch, useSelector } from 'react-redux'
+import type { RootState } from '../redux/store'
 import {
   FaRandom,
   FaStepBackward,
@@ -10,23 +12,26 @@ import {
   FaPauseCircle,
   FaVolumeUp,
   FaVolumeMute,
-} from "react-icons/fa"
-import { next, prev, togglePlay, toggleRepeat, toggleShuffle } from "../redux/playerSlice"
-import { addRecent } from "../redux/recentSlice"
-import "./Player.css"
+} from 'react-icons/fa'
+import { next, prev, togglePlay, toggleRepeat, toggleShuffle } from '../redux/playerSlice'
+import { addRecent } from '../redux/recentSlice'
+import './Player.css'
 
-const formatTime = (s) => {
+// CSSProperties non prevede le variabili CSS: le aggiungiamo al tipo
+type FillStyle = CSSProperties & { '--fill': string }
+
+const formatTime = (s: number) => {
   const m = Math.floor(s / 60)
   const sec = Math.floor(s % 60)
-  return `${m}:${String(sec).padStart(2, "0")}`
+  return `${m}:${String(sec).padStart(2, '0')}`
 }
 
 function Player() {
   const dispatch = useDispatch()
-  const { queue, index, isPlaying, repeat, shuffle } = useSelector((s) => s.player)
+  const { queue, index, isPlaying, repeat, shuffle } = useSelector((s: RootState) => s.player)
   const song = queue[index]
-  const audioRef = useRef(null)
-  const lastRecentIdRef = useRef(null)
+  const audioRef = useRef<HTMLAudioElement>(null)
+  const lastRecentIdRef = useRef<number | null>(null)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
   const [volume, setVolume] = useState(0.6)
@@ -46,26 +51,33 @@ function Player() {
   }, [song, isPlaying, dispatch])
 
   useEffect(() => {
-    audioRef.current.volume = volume
+    const audio = audioRef.current
+    if (audio) audio.volume = volume
   }, [volume])
 
   const onEnded = () => {
     if (repeat) {
-      audioRef.current.currentTime = 0
-      audioRef.current.play().catch(() => {})
+      const audio = audioRef.current
+      if (!audio) return
+      audio.currentTime = 0
+      audio.play().catch(() => {})
     } else {
       dispatch(next())
     }
   }
 
-  const seek = (e) => {
-    const value = Number(e.target.value)
-    audioRef.current.currentTime = value
+  const seek = (e: ChangeEvent<HTMLInputElement>) => {
+    const audio = audioRef.current
+    if (!audio) return
+    const value = e.currentTarget.valueAsNumber
+    audio.currentTime = value
     setCurrentTime(value)
   }
 
   const max = duration || 30
   const progressPct = (currentTime / max) * 100
+  const progressStyle: FillStyle = { '--fill': `${progressPct}%` }
+  const volumeStyle: FillStyle = { '--fill': `${volume * 100}%` }
 
   return (
     <footer className="app-player">
@@ -76,8 +88,8 @@ function Player() {
           setCurrentTime(0)
           setDuration(0)
         }}
-        onTimeUpdate={(e) => setCurrentTime(e.target.currentTime)}
-        onLoadedMetadata={(e) => setDuration(e.target.duration)}
+        onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
         onEnded={onEnded}
       />
 
@@ -99,7 +111,7 @@ function Player() {
             variant="link"
             aria-label="Shuffle"
             aria-pressed={shuffle}
-            className={shuffle ? "pl-active" : ""}
+            className={shuffle ? 'pl-active' : ''}
             onClick={() => dispatch(toggleShuffle())}
           >
             <FaRandom />
@@ -121,7 +133,7 @@ function Player() {
           <Button
             variant="link"
             aria-label="Ripeti"
-            className={repeat ? "pl-active" : ""}
+            className={repeat ? 'pl-active' : ''}
             onClick={() => dispatch(toggleRepeat())}
           >
             <FaRedoAlt />
@@ -137,7 +149,7 @@ function Player() {
             value={currentTime}
             disabled={!song}
             onChange={seek}
-            style={{ "--fill": `${progressPct}%` }}
+            style={progressStyle}
           />
           <span>{formatTime(duration)}</span>
         </div>
@@ -152,10 +164,9 @@ function Player() {
           step={0.01}
           value={volume}
           onChange={(e) => setVolume(Number(e.target.value))}
-          style={{ "--fill": `${volume * 100}%` }}
+          style={volumeStyle}
         />
       </div>
-    
     </footer>
   )
 }

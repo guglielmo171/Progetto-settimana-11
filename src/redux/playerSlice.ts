@@ -1,10 +1,32 @@
-import { createSlice } from '@reduxjs/toolkit'
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
+import type { Song } from '../types/deezer'
+
+interface PlayerState {
+  queue: Song[]
+  index: number
+  isPlaying: boolean
+  repeat: boolean
+  shuffle: boolean
+}
+
+interface PlayQueuePayload {
+  queue: Song[]
+  index: number
+}
+
+const initialState: PlayerState = {
+  queue: [],
+  index: 0,
+  isPlaying: false,
+  repeat: false,
+  shuffle: false,
+}
 
 const playerSlice = createSlice({
   name: 'player',
-  initialState: { queue: [], index: 0, isPlaying: false, repeat: false, shuffle: false },
+  initialState,
   reducers: {
-    playQueue: (state, { payload }) => {
+    playQueue: (state, { payload }: PayloadAction<PlayQueuePayload>) => {
       state.queue = payload.queue
       state.index = payload.index
       state.isPlaying = true
@@ -38,5 +60,6 @@ const playerSlice = createSlice({
   },
 })
 
-export const { playQueue, togglePlay, next, prev, toggleRepeat, toggleShuffle } = playerSlice.actions
+export const { playQueue, togglePlay, next, prev, toggleRepeat, toggleShuffle } =
+  playerSlice.actions
 export default playerSlice.reducer

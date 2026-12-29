@@ -1,21 +1,22 @@
-import { useParams } from "react-router"
-import { useDispatch } from "react-redux"
-import { Col, Spinner } from "react-bootstrap"
-import Card from "../components/Card"
-import RowCard from "../components/RowCard"
-import { useGetResearchSongQuery, useGetArtistTopSongsQuery } from "../redux/songapi"
-import { playQueue } from "../redux/playerSlice"
+import { useParams } from 'react-router'
+import { useDispatch } from 'react-redux'
+import { Col, Spinner } from 'react-bootstrap'
+import Card from '../components/Card'
+import RowCard from '../components/RowCard'
+import { useGetResearchSongQuery, useGetArtistTopSongsQuery } from '../redux/songapi'
+import { playQueue } from '../redux/playerSlice'
 
 function Artist() {
-  const { nome } = useParams()
+  const { nome = '' } = useParams()
   const dispatch = useDispatch()
   const query = useGetResearchSongQuery(nome, { skip: !nome })
   const results = query.currentData?.data ?? []
-  const normalizedName = nome?.toLowerCase() ?? ""
+  const normalizedName = nome.toLowerCase()
   const artist =
     results.find((t) => t.artist?.name?.toLowerCase() === normalizedName)?.artist ??
     results[0]?.artist
-  const topSongs = useGetArtistTopSongsQuery(artist?.id, { skip: !artist?.id })
+  const artistId = artist?.id ?? 0
+  const topSongs = useGetArtistTopSongsQuery(artistId, { skip: !artistId })
 
   if (query.isFetching || topSongs.isFetching) {
     return (
@@ -41,7 +42,7 @@ function Artist() {
           <img
             src={artistImage}
             alt={artist.name}
-            style={{ width: "180px", borderRadius: "50%" }}
+            style={{ width: '180px', borderRadius: '50%' }}
           />
         )}
         <h2>{artist.name}</h2>
@@ -56,7 +57,6 @@ function Artist() {
               <Card
                 image={obj.album?.cover}
                 artistName={artist.name}
-                artistId={artist.id}
                 songId={obj.id}
                 song={obj}
                 title={obj.title}

@@ -1,9 +1,9 @@
 import { createSlice } from '@reduxjs/toolkit'
 
-const getInitialDarkMode = () => {
+const getInitialDarkMode = (): boolean => {
   try {
     const saved = localStorage.getItem('darkMode')
-    return saved !== null ? JSON.parse(saved) : true
+    return saved === null ? true : Boolean(JSON.parse(saved))
   } catch {
     return true
   }

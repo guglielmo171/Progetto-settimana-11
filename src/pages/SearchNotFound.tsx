@@ -1,5 +1,4 @@
-import { Button } from "react-bootstrap"
-import { Link } from "react-router"
+import { Link } from 'react-router'
 
 export default function SearchNotFound() {
   return (
@@ -9,12 +8,12 @@ export default function SearchNotFound() {
         Usa la barra di ricerca per cercare un brano o un artista.
       </p>
       <div className="d-flex gap-2">
-        <Button as={Link} to="/search" variant="primary" className="rounded-pill px-4">
+        <Link to="/search" className="btn btn-primary rounded-pill px-4">
           Vai alla ricerca
-        </Button>
-        <Button as={Link} to="/" variant="outline-secondary" className="rounded-pill px-4">
+        </Link>
+        <Link to="/" className="btn btn-outline-secondary rounded-pill px-4">
           Torna alla home
-        </Button>
+        </Link>
       </div>
     </div>
   )

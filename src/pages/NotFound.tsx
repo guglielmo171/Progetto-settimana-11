@@ -1,5 +1,4 @@
-import { Button } from "react-bootstrap"
-import { Link } from "react-router"
+import { Link } from 'react-router'
 
 function NotFound() {
   return (
@@ -9,9 +8,9 @@ function NotFound() {
       <p className="text-secondary mb-4">
         L&rsquo;indirizzo che hai cercato non esiste o è stato spostato.
       </p>
-      <Button as={Link} to="/" variant="primary" className="rounded-pill px-4">
+      <Link to="/" className="btn btn-primary rounded-pill px-4">
         Torna alla home
-      </Button>
+      </Link>
     </div>
   )
 }

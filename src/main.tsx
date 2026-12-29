@@ -2,13 +2,15 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 import { Provider } from 'react-redux'
-import { store } from './redux/store.js'
-import 'bootstrap/dist/css/bootstrap.min.css';
+import { store } from './redux/store'
+import 'bootstrap/dist/css/bootstrap.min.css'
 import './index.css'
-import App from './App.jsx'
+import App from './App'
 
+const root = document.getElementById('root')
+if (!root) throw new Error('Elemento root mancante')
 
-createRoot(document.getElementById('root')).render(
+createRoot(root).render(
   <StrictMode>
     <Provider store={store}>
       <BrowserRouter>
